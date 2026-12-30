@@ -16,7 +16,7 @@ Donations are very much appreciated, but never required: ☕ [ko-fi.com/mercuryu
 
 ## Download
 
-- [Download 1.0 (.zip)](downloads/FinalFantasyIII-3DS-v1.0.zip): `.cia` for FBI and `.3dsx` for the Homebrew Launcher.
+- [Download 1.0 (.zip)](https://github.com/MercuryUwU/final-fantasy-3-3ds/raw/main/downloads/FinalFantasyIII-3DS-v1.0.zip): `.cia` for FBI and `.3dsx` for the Homebrew Launcher.
   SHA-256 `92e256a30ef02bff42e330e5ac1ed7d5550cc76c6dc22f3381b2a5a5e70c0652`
 
 **No ROM is included.** You need your own copy: Final Fantasy III (USA) version 1.1, 3 MB, SHA-1 `057ada1c641e3e0b3ca34e6e4f4eb1b05a87143a`.
