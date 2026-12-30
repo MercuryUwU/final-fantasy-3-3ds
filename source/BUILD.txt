@@ -1,0 +1,38 @@
+Final Fantasy III for 3DS: how to build it
+==========================================
+You need your own ROM: Final Fantasy III (USA) version 1.1, 3 MB without a header,
+SHA-1 057ada1c641e3e0b3ca34e6e4f4eb1b05a87143a. The ROM and everything made from it stay on your
+computer; nothing of it is in this repository.
+
+Tools
+- devkitPro with devkitARM, libctru, citro3d and citro2d in /opt/devkitpro (package group 3ds-dev)
+- makerom (github.com/3DSGuy/Project_CTR) and bannertool in your PATH
+- Python 3 and bash (Linux, macOS or WSL)
+- opendsp/ holds a built copy of OpenDSP, linked for consoles without a dumped DSP firmware
+
+3DS build, from this folder
+  bash platform/build_3ds.sh ff3 /path/to/your/ff3.sfc /tmp/out
+gives /tmp/out/FinalFantasyIII.3dsx and .cia. The first build takes a few minutes.
+
+What it does
+1. tools/recomp.py translates the game's 65816 code to C. games/ff3/entries.txt lists the
+   addresses where code starts. Code that is not listed still runs, in a slower interpreter that
+   tools/ops65816.py makes from the same instruction table.
+2. games/ff3/guide_tools/emit.py works out from the ROM which doors lead where, and writes
+   build/guide_data.h for the "NEXT" box. The goals themselves are in guide_tools/steps.py,
+   in our own words.
+3. Everything is compiled with the runtime (runtime/): memory map, picture, sound, saves, bottom
+   screen. Names, faces and maps on the bottom screen are read from the player's ROM while playing.
+
+PC test build (Linux, gcc)
+  PANEL=games/ff3/panel.c bash tools/build_host.sh ff3.sfc /tmp/rc /tmp/ff3 games/ff3/entries.txt
+  mkdir /tmp/shots; /tmp/ff3 ff3.sfc 3000 -shot 300 /tmp/shots -check
+"-check" compares each picture line with a slower reference renderer. See runtime/main_host.c for
+the other options (button scripts, save states, sound).
+
+Folders
+  runtime/      the part that is the same for every SNES game (lakesnes/ is from LakeSnes, MIT)
+  tools/        the translator, the font maker, helpers
+  platform/     3DS build script and .cia template
+  games/ff3/    this game: bottom screen (panel.c), guide, menu art
+  test/         tests of the processor and comparisons with other emulators
